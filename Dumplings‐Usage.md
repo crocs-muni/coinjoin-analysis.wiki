@@ -2,9 +2,9 @@
 
 ## Dumplings modifications
 
-### Addition of [Ashigaru pools](https://ashigaru.rs/news/announcement-whirlpool/)
+### Addition of [Ashigaru pools](https://ashigaru.rs/news/announcement-whirlpool/) (operational from 05/2025)
 1. Perform desired Dumplings code change (*.cs)
-```
+```csharp
 // Dumplings/Constants.cs
 
 public static IEnumerable<Money> SamouraiPools = new Money[]
