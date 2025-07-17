@@ -44,6 +44,12 @@ The Dumplings project already contains support for the detection of JoinMarket-l
  
 Required code changes:
 ```csharp
+// Dumplings/Constants.cs
+
+public const ulong FirstJoinMarketBlock = 355412;  // <------ 
+```
+
+```csharp
 // Dumplings/Scanning/Scanner.cs
 
 public async Task ScanAsync(bool rescan)
