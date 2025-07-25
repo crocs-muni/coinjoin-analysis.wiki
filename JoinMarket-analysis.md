@@ -1,5 +1,7 @@
 # JoinMarket coinjoin analysis
 
+**IMPORTANT: All results are very preliminary and gets updated while analysis is improved. Take it as work in progress, not stable results.**
+
 ## JoinMarket transactions detection
 JoinMarket transactions are harder to detect from on-chain data than other types of common coinjoin transactions. We perform the following steps:
 1. Use [Dumplings project](https://github.com/nopara73/dumplings) to broadly detect JoinMarket candidates (stored in OtherCoinjoins.txt) and parse into ```joinmarket_candidates``` set. Wasabi 1.x, 2.x, and Whirlpool transactions are already excluded.
