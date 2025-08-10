@@ -14,7 +14,7 @@ We use the following multi-step detection:
 
 
 ## False positives restoration
-Initial Dumplings classification of coinjoin design may insert coinjoin transaction into the output files of an incorrect coinjoin type (e.g., JoinMarket transaction with equal output value around 0.1btc is placed into Wasabi 1 files). Such transactions are later classified as false positives, but are already missing from Dumpling's output files for JoinMarket transactions (e.g., OtherCoinJoins.txt and OtherCoinJoinPostMixTxs.txt), resulting in false negatives. To compensate, we first process Wasabi 1 and Wasabi 2 coinjoins, detect false positives, and return these into input files for JoinMarket processing. For Wasabi 1, we do consider all non-zkSNACKs WW1 coinjoins as candidate false positives.
+Initial Dumplings classification of coinjoin design may insert coinjoin transaction into the output files of an incorrect coinjoin type (e.g., JoinMarket transaction with equal output value around 0.1btc is placed into Wasabi 1 files). Such transactions are later classified as false positives, but are already missing from Dumpling's output files for JoinMarket transactions (e.g., OtherCoinJoins.txt and OtherCoinJoinPostMixTxs.txt), resulting in false negatives. To compensate, we first process Wasabi 1 and Wasabi 2 coinjoins, detect false positives, and return these into input files for JoinMarket processing. For Wasabi 1, we additionally do consider all non-zkSNACKs coinjoins as potential false positives and propagate it to JoinMarket processing.
    
 The concrete steps are (```--env_vars="RESTORE_FALSE_POSITIVES_FOR_OTHERS=True"```):
 1. Completely process WW1 and WW2 coinjoins, including detection of false positives (expected to be done before calling ```RESTORE_FALSE_POSITIVES_FOR_OTHERS```), 
@@ -38,7 +38,9 @@ Evaluation performed on 2025-08-10 showed the following impact of false positive
 ## False negatives
 The primary source of false negatives (missed real coinjoins) is initial filtering (step 1., Dumplings) which will not add transaction into initial candidate set, typically due to application of additional limitation rules (e.g., less than 20 inputs for WW2 transaction). For WW1 and WW2 designs, the problem of false negatives seems to be limited only to small coordinators producing small coinjoins. For SW, coinjoin transactions are easily recognizable due to their specific structure (same number of inputs and outputs, no change outputs, specific output denomination, graph connectivity) and not misclassified as other designs. The most problematic design is JoinMarket (JM) without any fixed output denomination, variable number of inputs and outputs and occasional incidental appearance of its transactions as transactions from other designs (e.g., as WW2 or WW1). 
 
-For now, we do not add any missing transactions in the later processing steps. We plan to add adjacent transactions passing coinjoin based on referenced inputs/outputs if they conform to expected coinjoin design structure, even if some (optional) heuristic initially rejected such transaction (e.g., not enough inputs for small WW2 coordinators).   
+For now, we do add missing transactions for JoinMarket design from identified false positives of WW1 and WW2 as described [here](https://github.com/crocs-muni/coinjoin-analysis/wiki/WIP:-False-positives-and-negatives#false-positives-restoration) 
+
+We plan to add adjacent transactions passing coinjoin based on referenced inputs/outputs if they conform to expected coinjoin design structure, even if some (optional) heuristic initially rejected such transaction (e.g., not enough inputs for small WW2 coordinators).   
 
 
  
