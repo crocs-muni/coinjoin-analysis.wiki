@@ -44,6 +44,10 @@ _IMPORTANT: These are only very preliminary results and hypotheses, needs deeper
 
 <img src="https://github.com/user-attachments/assets/23228429-0032-4917-9b16-55626d7f1e3a" width="70%">
 
-A deeper analysis is still to be performed, but it seems that about half of all JoinMarket transactions were executed between 2015 and 2018 (first 3 years) -- the space between yearly/monthly tickers is proportional to the number of transactions executed. From year 2018 till now (almost 8 years), relatively small number of transactions were executed per month (small tickers on x axis between yearly tickers), with two notable exceptions: 1. June to July 2019 (reason unknown, possibly [Binance and Bitpoint hacks](https://www.chainalysis.com/blog/cryptocurrency-exchange-hacks-2019/)) and May to November 2024 (possibly due to unavailability of other coinjoin service due to shutdown of Samourai Whirlpool and zkSNACKs Wasabi 2.0 coordinators). Especially small number of JoinMarket transactions were detected for the period between 2022 and early 2024, typically with only 30-40 coinjoins in a whole month -- time when both Whirlpool and Wasabi 2.0 were operational and significantly used.
+A deeper analysis is still to be performed, but it seems that about half of all JoinMarket transactions were executed between 2015 and 2018 (first 3 years) - the space between yearly/monthly tickers is proportional to the number of transactions executed. From year 2018 till now (almost 8 years), relatively small number of transactions were executed per month (small tickers on x axis between yearly tickers), with two notable exceptions: 
+1. June to July 2019: reason unknown, possibly [Binance and Bitpoint hacks](https://www.chainalysis.com/blog/cryptocurrency-exchange-hacks-2019/).
+2. May to November 2024: possibly due to unavailability of other coinjoin service due to shutdown of Samourai Whirlpool and zkSNACKs Wasabi 2.0 coordinators. 
+
+Particularly small number of JoinMarket transactions were detected for the period between 2022 and early 2024, typically with only 30-40 coinjoins in a whole month - time when both Whirlpool and Wasabi 2.0 were operational and significantly used.
  
 
