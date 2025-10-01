@@ -4,7 +4,7 @@
 
 1. Perform desired Dumplings code change (*.cs)
 
-2. Compile new binary: ```dotnet build Dumplings.sln -c Release```  
+2. Compile new binary: ```dotnet build Dumplings.sln -c Release``` or ```dotnet publish -c Release -r linux-x64 --self-contained true``` depending on target 
 
 3. (Optional) Dumplings continue from the last processed block (```Dumplings/Dumplings.Cli/Scanner/LastProcessedBlockHeight.txt```). If changes require rerun scanning from a particular block (e.g., addition of new Ashigaru pool, not before block 899205), then modify ```LastProcessedBlockHeight.txt``` to the last block *before* first block of interest. Note that this will not start creating content of ```xxxCoinJoins.txt``` files from scratch, but will append data detected at the end of these files, creating duplicates in ```xxxCoinJoins.txt``` files. These duplicates can be simply removed in post-processing (e.g., coinjoin-analysis loads each line into dictionary records - duplicates will simply overwrite earlier inserts).  
 
